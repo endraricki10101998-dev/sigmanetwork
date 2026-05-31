@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIGMA Network Solutions - Jasa Instalasi LAN & CCTV Profesional</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        /* RESET & DASAR */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #ffffff; /* Background luar tetap putih polos */
+            color: #334155; 
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        /* NAVBAR / HEADER */
+        header {
+            background-color: #1e293b;
+            color: #ffffff;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+            color: #ffffff;
+        }
+        
+        .logo span {
+            color: #38bdf8;
+        }
+
+        nav a {
+            color: #cbd5e1;
+            text-decoration: none;
+            margin-left: 25px;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        nav a:hover {
+            color: #38bdf8;
+        }
+
+        /* HERO SECTION */
+        .hero-section {
+            background: linear-gradient(135deg, rgba(15, 23, 42, 0.95) 0%, rgba(30, 41, 59, 0.9) 100%), 
+                        url('https://images.unsplash.com/photo-1544197150-b99a580bb7a8?q=80&w=1200&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            padding: 80px 20px;
+            text-align: center;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        /* Box Masalah */
+        .hero-problem-box {
+            max-width: 750px;
+            margin: 0 auto 35px auto;
+            background: rgba(30, 41, 59, 0.7);
+            padding: 25px 30px;
+            border-radius: 16px;
+            border: 1px solid rgba(56, 189, 248, 0.25);
+            backdrop-filter: blur(8px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .hero-problem-box h2 {
+            font-size: 32px;
+            color: #38bdf8; 
+            font-weight: 800;
+            margin-bottom: 12px;
+            letter-spacing: 0.5px;
+        }
+
+        .hero-problem-box p {
+            font-size: 17px;
+            color: #e2e8f0;
+            font-weight: 400;
+        }
+
+        /* Judul Utama */
+        .hero-section h1 {
+            font-size: 38px;
+            margin-bottom: 20px;
+            font-weight: 700;
+            color: #ffffff;
+            line-height: 1.3;
+        }
+
+        .hero-section h1 span {
+            color: #38bdf8;
+            text-shadow: 0 0 15px rgba(56, 189, 248, 0.4);
+        }
+
+        .hero-section .hero-desc {
+            font-size: 16px;
+            max-width: 800px;
+            margin: 0 auto 35px auto;
+            color: #94a3b8;
+        }
+
+        /* Tombol Utama */
+        .btn-whatsapp {
+            display: inline-block;
+            background-color: #25d366;
+            color: #ffffff;
+            padding: 16px 36px;
+            font-size: 16px;
+            font-weight: bold;
+            text-decoration: none;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .btn-whatsapp:hover {
+            background-color: #20ba5a;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 25px rgba(37, 211, 102, 0.6);
+        }
+
+        /* TOMBOL WHATSAPP MELAYANG */
+        .whatsapp-floating {
+            position: fixed;
+            width: 60px;
+            height: 60px;
+            bottom: 30px;
+            right: 30px;
+            background-color: #25d366;
+            color: #fff;
+            border-radius: 50%;
+            text-align: center;
+            font-size: 32px;
+            box-shadow: 2px 5px 15px rgba(0, 0, 0, 0.3);
+            z-index: 99999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .whatsapp-floating:hover {
+            background-color: #20ba5a;
+            transform: scale(1.1);
+            box-shadow: 2px 8px 20px rgba(0, 0, 0, 0.4);
+        }
+
+        /* SECTION LAYANAN KAMI - DIROMBAK UNTUK MONITOR DESKTOP LEBAR */
+        .services-section {
+            padding: 80px 40px;
+            max-width: 1440px; /* Diperlebar maksimal agar sisi kanan-kiri monitor terisi penuh */
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 32px;
+            color: #0f172a; 
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background-color: #38bdf8;
+            margin: 15px auto 60px auto;
+            border-radius: 2px;
+        }
+
+        /* Dikunci menjadi 3 kolom lebar (Pas membentuk formasi 3 atas, 3 bawah) */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr); 
+            gap: 30px; /* Jarak renggang yang seimbang antar kotak */
+        }
+
+        /* Kotak Layanan - Berubah menjadi persegi panjang horizontal yang proporsional */
+        .service-card {
+            background: #1e293b; 
+            padding: 30px 25px; 
+            border-radius: 16px;
+            border: 1px solid #334155;
+            box-shadow: 0 10px 25px rgba(15, 23, 42, 0.15); 
+            transition: all 0.3s ease;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            min-height: 180px; /* Menjaga tinggi agar tetap rapi dan tidak loyo */
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            border-color: #38bdf8;
+            box-shadow: 0 15px 30px rgba(56, 189, 248, 0.2);
+        }
+
+        .service-card h3 {
+            font-size: 20px;
+            color: #38bdf8; 
+            margin-bottom: 12px;
+            font-weight: 600;
+            line-height: 1.4;
+        }
+
+        .service-card p {
+            color: #94a3b8; 
+            font-size: 14.5px;
+            line-height: 1.6;
+        }
+
+        /* SECTION MENGAPA MEMILIH KAMI */
+        .why-us-section {
+            background-color: #f8fafc;
+            padding: 80px 40px;
+            text-align: center;
+            border-top: 1px solid #e2e8f0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .why-us-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .why-us-content h2 {
+            font-size: 28px;
+            color: #0f172a;
+            margin-bottom: 20px;
+        }
+
+        .why-us-content p {
+            color: #475569;
+            font-size: 16px;
+        }
+
+        /* POPUP MODAL */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(15, 23, 42, 0.7);
+            backdrop-filter: blur(5px);
+            z-index: 10000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background-color: #1e293b;
+            padding: 35px;
+            border-radius: 20px;
+            max-width: 600px;
+            width: 100%;
+            max-height: 85vh;
+            overflow-y: auto;
+            border: 1px solid #475569;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            position: relative;
+            animation: slideUp 0.3s ease-out;
+            color: #cbd5e1;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 32px;
+            color: #94a3b8;
+            cursor: pointer;
+        }
+
+        .close-btn:hover { color: #ef4444; }
+        .modal-content h2 { color: #ffffff; font-size: 24px; margin-bottom: 15px; }
+        .modal-content h3 { color: #38bdf8; font-size: 18px; margin: 25px 0 10px 0; }
+        .modal-list { padding-left: 20px; font-size: 15px; }
+        .modal-list li { margin-bottom: 10px; }
+
+        /* FOOTER */
+        footer {
+            background-color: #1e293b;
+            color: #94a3b8;
+            padding: 60px 40px 20px 40px;
+            border-top: 1px solid #334155;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 40px;
+        }
+
+        .footer-info, .footer-contact {
+            flex: 1;
+            min-width: 280px;
+        }
+
+        .footer-info h2 {
+            color: #38bdf8;
+            font-size: 22px;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        .footer-contact h3 {
+            color: #ffffff;
+            font-size: 18px;
+            margin-bottom: 15px;
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 40px auto 0 auto;
+            padding-top: 20px;
+            border-top: 1px solid #334155;
+            text-align: center;
+            font-size: 14px;
+            color: #64748b;
+        }
+
+        /* RESPONSIVE UNTUK LAYAR TABLET & HP (OTOMATIS MENYESUAIKAN) */
+        @media (max-width: 1024px) {
+            .services-grid { grid-template-columns: repeat(2, 1fr); } /* 2 Kolom di Tablet */
+            .services-section { padding: 60px 20px; }
+        }
+
+        @media (max-width: 768px) {
+            .services-grid { grid-template-columns: 1fr; gap: 20px; } /* 1 Kolom di HP */
+            header { padding: 20px; flex-direction: column; gap: 15px; text-align: center; }
+            nav a { margin: 0 10px; }
+            .hero-section h1 { font-size: 28px; }
+            .hero-problem-box h2 { font-size: 24px; }
+            .whatsapp-floating { width: 50px; height: 50px; bottom: 20px; right: 20px; font-size: 26px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">SIGMA <span>Network Solutions</span></div>
+        <nav>
+            <a href="#">Home</a>
+            <a href="#layanan">Layanan</a>
+            <a href="#tentang">Tentang Kami</a>
+            <a href="#kontak">Hubungi</a>
+        </nav>
+    </header>
+
+    <div class="hero-section">
+        <div class="hero-problem-box">
+            <h2>Koneksi Lemot & Area Tidak Terpantau?</h2>
+            <p>Saya membantu UMKM, Kafe, Rumah, dan Kantor mengoptimalkan jaringan internet sekaligus memasang sistem keamanan terintegrasi 24/7.</p>
+        </div>
+
+        <h1>Jasa Instalasi Jaringan <span>LAN & Instalasi CCTV</span> Profesional</h1>
+        <p class="hero-desc">Solusi integrasi infrastruktur kabel lokal yang rapi, manajemen kestabilan internet, serta pemasangan sistem kamera pengawas (CCTV) IP/Analog yang dapat dipantau langsung via smartphone Anda kapan saja.</p>
+        
+        <a href="https://wa.me/6282135187782" class="btn-whatsapp" target="_blank" rel="noopener noreferrer">Konsultasi Jaringan & CCTV Gratis</a>
+    </div>
+
+    <div class="services-section" id="layanan">
+        <h2 class="section-title">Layanan Kami</h2>
+        
+        <div class="services-grid">
+            
+            <div class="service-card" onclick="openModal('lanModal')">
+                <h3>Instalasi Jaringan Kabel LAN</h3>
+                <p>Penarikan dan perapian kabel data (Cat5e/Cat6) untuk komputer kantor, sekolah, atau lab. Memastikan interkoneksi antar ruangan stabil tanpa intervensi sinyal. (Klik untuk detail)</p>
+            </div>
+
+            <div class="service-card" onclick="openModal('cctvModal')">
+                <h3>Instalasi & Set Setting CCTV</h3>
+                <p>Pemasangan kamera pengawas jenis IP Camera maupun Analog. Konfigurasi DVR/NVR agar rekaman tersimpan aman dan bisa dipantau langsung jarak jauh via HP. (Klik untuk detail)</p>
+            </div>
+
+            <div class="service-card" onclick="openModal('bandwidthModal')">
+                <h3>Manajemen Bandwidth (QoS)</h3>
+                <p>Pengaturan cerdas di router agar pembagian kecepatan internet adil merata. Aktivitas operasional lancar tanpa terganggu user yang sedang download besar. (Klik untuk detail)</p>
+            </div>
+
+            <div class="service-card" onclick="openModal('hotspotModal')">
+                <h3>WiFi Hotspot & Voucher Box</h3>
+                <p>Sistem manajemen login WiFi terintegrasi dengan captive portal voucheran. Sangat cocok bagi pengelolaan internet di bisnis kafe, kost, maupun penginapan. (Klik untuk detail)</p>
+            </div>
+
+            <div class="service-card" onclick="openModal('foModal')">
+                <h3>Instalasi & Splicing Fiber Optic</h3>
+                <p>Solusi penarikan kabel serat optik (FO) jalur udara maupun bawah tanah untuk interkoneksi backbone berkecepatan tinggi antar gedung tanpa batasan jarak kabel LAN standar. (Klik untuk detail)</p>
+            </div>
+
+            <div class="service-card" onclick="openModal('maintenanceModal')">
+                <h3>Maintenance & Troubleshooting</h3>
+                <p>Layanan audit kesehatan perangkat berkala, merapikan kembali server kabel yang berantakan, serta penanganan cepat masalah jaringan down mendadak. (Klik untuk detail)</p>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="why-us-section" id="tentang">
+        <div class="why-us-content">
+            <h2>Mengapa Memilih Kami?</h2>
+            <p>Berpengalaman menangani berbagai infrastruktur jaringan lokal dan sistem keamanan digital di area perkantoran, ruko, hingga kafe. Kami berkomitmen penuh pada aspek kerapian jalur kabel (pipa/ducting), kekuatan enkripsi sistem, serta kestabilan perangkat keras jangka panjang.</p>
+        </div>
+    </div>
+
+    <div id="lanModal" class="modal-overlay">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('lanModal', event)">&times;</span>
+            <h2>Instalasi Jaringan Kabel LAN</h2>
+            <p>Layanan integrasi kabel data lokal terstruktur demi transfer data berkecepatan tinggi antar perangkat kerja internal.</p>
+            <h3>Cakupan Kerja:</h3>
+            <ul class="modal-list">
+                <li>Crimping RJ45, instalasi modular jack, faceplate wall, dan patch panel rak server.</li>
+                <li>Merapikan manajemen kabel menggunakan cable tray, pipa conduit, atau pvc ducting pelindung.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div id="cctvModal" class="modal-overlay">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('cctvModal', event)">&times;</span>
+            <h2>Instalasi Kamera Keamanan CCTV</h2>
+            <p>Sistem pemantauan visual ruangan dan area luar ruangan digital beresolusi tajam guna meminimalisir risiko kriminalitas.</p>
+            <h3>Fitur Utama:</h3>
+            <ul class="modal-list">
+                <li>Pemasangan IP Camera berbasis kabel POE (Power over Ethernet) atau sistem Analog HD tangguh.</li>
+                <li>Bantuan konfigurasi cloud online p2p agar pemilik bisa melihat kondisi properti real-time dari aplikasi handphone.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div id="bandwidthModal" class="modal-overlay">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('bandwidthModal', event)">&times;</span>
+            <h2>Manajemen Bandwidth Cerdas</h2>
+            <p>Membatasi penggunaan kuota kecepatan maksimal per perangkat agar aktivitas krusial kasir atau admin kantor tidak terputus-putus.</p>
+            <h3>Metode Kerja:</h3>
+            <ul class="modal-list">
+                <li>Penerapan mekanisme pembatasan dinamis menggunakan Queue Tree / PCQ di sistem Router.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div id="hotspotModal" class="modal-overlay">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('hotspotModal', event)">&times;</span>
+            <h2>WiFi Hotspot Sistem Voucher</h2>
+            <p>Membuat halaman login khusus untuk otentikasi keamanan pengunjung sebelum diizinkan mengakses jaringan internet lokal.</p>
+            <h3>Kelebihan:</h3>
+            <ul class="modal-list">
+                <li>Bisa diatur limit durasi jam pemakaian maupun limitasi ukuran kuota data.</li>
+                <li>Isolasi jaringan tamu agar tidak bisa mengakses server data rahasia internal.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div id="foModal" class="modal-overlay">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('foModal', event)">&times;</span>
+            <h2>Instalasi &amp; Penyambungan Serat Optik (Fiber Optic)</h2>
+            <p>Solusi transmisi data super cepat bebas gangguan induksi elektromagnetik/petir untuk menghubungkan jaringan antar lantai, gedung, atau area luas.</p>
+            <h3>Layanan Kami:</h3>
+            <ul class="modal-list">
+                <li>Penyambungan inti core menggunakan mesin Fusion Splicer presisi tinggi.</li>
+                <li>Pemasangan media converter FO ke LAN (Ethernet Switch Converter) untuk integrasi router lokal.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div id="maintenanceModal" class="modal-overlay">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('maintenanceModal', event)">&times;</span>
+            <h2>Maintenance Jaringan &amp; Perbaikan Masalah</h2>
+            <p>Layanan kontrol performa berkala dan perbaikan cepat (Emergency Call) ketika terjadi gangguan internet/CCTV mati total.</p>
+            <h3>Cakupan Kerja:</h3>
+            <ul class="modal-list">
+                <li>Audit berkala utilisasi bandwidth, pembaruan firmware router agar aman dari exploit, serta pembersihan berkala tumpukan kabel server agar sirkulasi udara hardware menjaga keawetan komponen.</li>
+            </ul>
+        </div>
+    </div>
+
+    <footer id="kontak">
+        <div class="footer-container">
+            <div class="footer-info">
+                <h2>SIGMA Network Solutions</h2>
+                <p>Solusi Infrastruktur LAN, Kestabilan Internet, dan Integrasi Sistem CCTV Terbaik.</p>
+                <p><strong>Lokasi Operasional:</strong> Bukittinggi, Sumatera Barat, Indonesia</p>
+            </div>
+            <div class="footer-contact">
+                <h3>Kontak &amp; Konsultasi</h3>
+                <p><strong>WhatsApp:</strong> 0821-3518-7782</p>
+                <p><strong>Jam Kerja:</strong> Senin - Sabtu (08.00 - 17.00 WIB)</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2026 SIGMA Network Solutions. All Rights Reserved.
+        </div>
+    </footer>
+
+    <a href="https://wa.me/6282135187782" class="whatsapp-floating" target="_blank" rel="noopener noreferrer" title="Hubungi via WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script>
+        function openModal(modalId) {
+            document.getElementById(modalId).style.display = 'flex';
+            document.body.style.overflow = 'hidden'; 
+        }
+
+        function closeModal(modalId, event) {
+            if(event) event.stopPropagation(); 
+            document.getElementById(modalId).style.display = 'none';
+            document.body.style.overflow = 'auto'; 
+        }
+
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal-overlay')) {
+                event.target.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+        }
+    </script>
+</body>
+</html>
